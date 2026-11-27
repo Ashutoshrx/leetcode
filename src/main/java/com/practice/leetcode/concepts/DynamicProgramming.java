@@ -437,4 +437,28 @@ public class DynamicProgramming {
     }
     return prev[3];
   }
+
+  /**
+   *
+   * @param triangle
+   * @return Problem: 120 Triangle
+   */
+  public static int minimumTotal(List<List<Integer>> triangle) {
+    int n = triangle.size();
+    int[] dp = new int[n];
+    for (int i = 0; i < n; i++) {
+      dp[i] = triangle.get(n - 1).get(i);
+    }
+    System.out.println(Arrays.toString(dp));
+    System.out.println("-----------------");
+    for (int col = n - 2; col >= 0; col--) {
+      int size = triangle.get(col).size();
+//      int[] temp = new int[size];
+      for (int row = 0; row < size; row++) {
+        dp[row] = triangle.get(col).get(row) + Math.min(dp[row], dp[row + 1]);
+      }
+      System.out.println(Arrays.toString(dp));
+    }
+    return dp[0];
+  }
 }

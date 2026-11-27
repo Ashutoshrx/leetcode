@@ -1,10 +1,10 @@
 package com.practice.leetcode;
 
-import com.practice.leetcode.solutions.StringSolutions;
+import com.practice.leetcode.concepts.DynamicProgramming;
 
+import java.util.ArrayList;
 import java.util.Arrays;
-
-import static com.practice.leetcode.solutions.StringSolutions.frequencySort;
+import java.util.List;
 
 public class LeetcodeApplication {
 
@@ -182,7 +182,7 @@ public class LeetcodeApplication {
 //            "This");
 //    hasCycle(new ListNode(3,new ListNode(2)));
 //    String[] res = sortPeople(new String[]{"Mary","John","Emma"}, new int[]{180,165,170});
-    var x=frequencySort(new int[]{1, 1, 2, 2, 2, 3});
+//    var x=frequencySort(new int[]{1, 1, 2, 2, 2, 3});
 //    frequencySort(new int[]{2, 3, 1, 3, 2});
 //    frequencySort(new int[]{-1, 1, -6, 4, 5, -6, 1, 4, 1});
 //    int i = minimumDeletions("aababbab");
@@ -417,6 +417,10 @@ public class LeetcodeApplication {
 //    int truckSize = 4;
 //    var x= StringSolutions.maximumUnits(boxTypes,truckSize);
 //    var x = frequencySort("tree");
-    System.out.println(Arrays.toString(x));
+    List<List<Integer>> triangle = new ArrayList<>(Arrays.asList(new ArrayList<>(List.of(2)),
+            new ArrayList<>(Arrays.asList(3, 4)), new ArrayList<>(Arrays.asList(6, 5, 7)), new ArrayList<>(Arrays.asList(4, 1, 8, 3))));
+    var x = DynamicProgramming.minimumTotal(triangle);
+//    System.out.println(Arrays.toString(x));
+    System.out.println(x);
   }
 }
