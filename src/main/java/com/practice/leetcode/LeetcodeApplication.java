@@ -417,10 +417,12 @@ public class LeetcodeApplication {
 //    int truckSize = 4;
 //    var x= StringSolutions.maximumUnits(boxTypes,truckSize);
 //    var x = frequencySort("tree");
-    List<List<Integer>> triangle = new ArrayList<>(Arrays.asList(new ArrayList<>(List.of(2)),
-            new ArrayList<>(Arrays.asList(3, 4)), new ArrayList<>(Arrays.asList(6, 5, 7)), new ArrayList<>(Arrays.asList(4, 1, 8, 3))));
-    var x = DynamicProgramming.minimumTotal(triangle);
-//    System.out.println(Arrays.toString(x));
+//    List<List<Integer>> triangle = new ArrayList<>(Arrays.asList(new ArrayList<>(List.of(2)),
+//            new ArrayList<>(Arrays.asList(3, 4)), new ArrayList<>(Arrays.asList(6, 5, 7)), new ArrayList<>(Arrays.asList(4, 1, 8, 3))));
+//    var x = DynamicProgramming.minimumTotal(triangle);
+//    var x = DynamicProgramming.maxSubarraySumCircular(new int[]{1, -2, 3, -2});
+    var x = DynamicProgramming.arrayChange(new int[]{1, 2}, new int[][]{{1, 3}, {2, 1}, {3, 2}});
+    System.out.println(Arrays.toString(x));
     System.out.println(x);
   }
 }

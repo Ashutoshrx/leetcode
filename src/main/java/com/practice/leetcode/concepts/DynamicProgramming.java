@@ -1,8 +1,6 @@
 package com.practice.leetcode.concepts;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import java.util.*;
 
 public class DynamicProgramming {
   public static int findFibonacci(int n, int[] qb) {
@@ -460,5 +458,54 @@ public class DynamicProgramming {
       System.out.println(Arrays.toString(dp));
     }
     return dp[0];
+  }
+
+  /**
+   *
+   * @param nums
+   * @return Problem: 918: Maximum Sum Circular subarray
+   */
+  public static int maxSubarraySumCircular(int[] nums) {
+    int globalMax = nums[0], currentMax = 0, currMin = 0, globalMin = nums[0], totalSum = 0;
+    for (int i : nums) {
+      totalSum += i;
+      // MAX
+      currentMax = Math.max(currentMax + i, i);
+      globalMax = Math.max(globalMax, currentMax);
+      // MIN
+      currMin = Math.min(currMin + i, i);
+      globalMin = Math.min(globalMin, currMin);
+    }
+    System.out.println(globalMin);
+    System.out.println(globalMax);
+    System.out.println(totalSum);
+    return globalMax < 0 ? globalMin : Math.max(globalMax, totalSum - globalMin);
+  }
+
+  /**
+   *
+   * @param nums
+   * @param operations
+   * @return Problem: 2295: Replace elements in an array
+   */
+  public static int[] arrayChange(int[] nums, int[][] operations) {
+    Map<Integer, Integer> map = new HashMap<>();
+    for (int i = 0; i < nums.length; i++) {
+      map.put(nums[i], i);
+    }
+    System.out.println(map);
+    for (int[] arr : operations) {
+      int oldVal = arr[0];
+      int newVal = arr[1];
+
+      Integer index = map.get(oldVal);
+      if (index != null) {
+        nums[index] = newVal;
+      }
+      map.remove(oldVal);
+      map.put(newVal, index);
+      System.out.println(map);
+    }
+    return nums;
   }
 }
